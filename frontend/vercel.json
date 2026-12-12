@@ -1,0 +1,5 @@
+{
+  "framework": "angular",
+  "outputDirectory": "dist/hafizun-frontend/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

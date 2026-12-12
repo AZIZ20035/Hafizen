@@ -37,4 +37,10 @@
     <Folder Include="Features\Quran\GetJuzSurahs\" />
   </ItemGroup>
 
+  <!-- Ensure SQLite Quran databases are included in publish output -->
+  <ItemGroup>
+    <Content Update="Persistence\*.sqlite;Persistence\*.db" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Persistence\*.sqlite;Persistence\*.db" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
