@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '@core/services/auth.service';
+import { environment } from '@env/environment';
 import { TokenService } from '@core/services/token.service';
 import { ThemeService } from '@core/services/theme.service';
 import { ToastService } from '@core/services/toast.service';
@@ -311,7 +312,7 @@ export class LoginComponent implements OnInit {
     if (this.isBusy()) return;
     this.isGoogleLoading.set(true);
     this.errorMessage.set('');
-    window.location.href = 'https://localhost:5001/api/google/login';
+    window.location.href = `${environment.apiUrl}/google/login`;
   }
 
   isFieldInvalid(fieldName: string): boolean {
@@ -340,7 +341,7 @@ export class LoginComponent implements OnInit {
 
   private getArabicErrorMessage(payload: any, status?: number): string {
     if (status === 0) {
-      return 'لا يمكن الاتصال بالخادم. تحقق من اتصالك بالإنترنت وتأكد من تشغيل الخادم على https://localhost:5001';
+      return 'لا يمكن الاتصال بالخادم. تحقق من اتصالك بالإنترنت وتأكد من تشغيل الخادم';
     }
 
     if (payload && typeof payload === 'object') {

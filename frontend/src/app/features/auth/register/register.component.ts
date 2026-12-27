@@ -8,6 +8,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { AuthService } from '@core/services/auth.service';
+import { environment } from '@env/environment';
 import { TokenService } from '@core/services/token.service';
 import { ThemeService } from '@core/services/theme.service';
 import { OnboardingService } from '@features/onboarding/services/onboarding.service';
@@ -240,7 +241,7 @@ export class RegisterComponent implements OnInit {
     if (this.isBusy()) return;
     this.isGoogleLoading.set(true);
     this.errorMessage.set('');
-    window.location.href = 'https://localhost:5001/api/google/register';
+    window.location.href = `${environment.apiUrl}/google/register`;
   }
 
   /** Password strength meter (0–4) */

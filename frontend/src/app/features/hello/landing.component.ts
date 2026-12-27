@@ -5,6 +5,7 @@ import { isAxiosError } from 'axios';
 import { finalize } from 'rxjs';
 import { gsap } from '@core/animations/gsap.utils';
 import { AxiosService } from '@core/axios/axios.service';
+import { environment } from '@env/environment';
 import { ThemeService } from '@core/services/theme.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ApiResponse } from '@shared/models/api-response.model';
@@ -57,7 +58,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
   private readonly axios = inject(AxiosService);
   private readonly destroyRef = inject(DestroyRef);
   public readonly themeService = inject(ThemeService);
-  private readonly healthCheckEndpoint = 'http://localhost:5001/api/checkhealth';
+  private readonly healthCheckEndpoint = `${environment.apiUrl}/checkhealth`;
 
   @ViewChild('hero') heroRef!: ElementRef;
   @ViewChild('title') titleRef!: ElementRef;
