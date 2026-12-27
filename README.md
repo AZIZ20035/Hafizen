@@ -1,4 +1,4 @@
-# Hafizun (حافظين)
+# Hafizen (حافظين)
 
 An Arabic-first web platform for memorizing, revising and reciting the Quran. It listens
 while the user recites, marks mistakes word by word in real time, and builds a

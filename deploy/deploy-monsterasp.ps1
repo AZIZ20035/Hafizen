@@ -1,5 +1,5 @@
 <#
-  Publishes the Hafizun backend and uploads it to MonsterASP over FTPS.
+  Publishes the Hafizen backend and uploads it to MonsterASP over FTPS.
 
   Secrets are typed into this script's prompts. They are written only to a temporary
   appsettings.Production.json that is uploaded and then deleted from this computer.
@@ -22,7 +22,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
-$out  = Join-Path $env:TEMP 'hafizun-publish'
+$out  = Join-Path $env:TEMP 'hafizen-publish'
 
 function Read-Secret([string]$prompt, [switch]$Optional) {
     $s = Read-Host -Prompt $prompt -AsSecureString
